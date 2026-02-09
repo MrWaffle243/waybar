@@ -1,19 +1,40 @@
 {
     "margin-bottom": 1,
     "layer": "top",
-    "modules-left": [],
+    "modules-left": ["network", "custom/spotify"],
     "modules-center": ["hyprland/workspaces", "hyprland/mode"],
     "modules-right": ["battery", "clock"],
 
+    /* Left module */
+    "network": {
+        // "interface": "wlp2*", // (Optional) To force the use of this interface
+        "format-wifi": "{essid} <span font='18pt'></span> ",
+        "format-ethernet": "{ipaddr}/{cidr} ",
+        "tooltip-format": "{ifname} via {gwaddr} ",
+        "format-linked": "{ifname} (No IP) ",
+        "format-disconnected": "Disconnected ⚠",
+        //"format-alt": "{ifname}: {ipaddr}/{cidr}"
+        "format-alt": "{essid} ({signalStrength}%) <span font='18pt'></span>",
+    },
+    "custom/spotify": {
+        "exec": "/usr/bin/python3 /home/conor/.config/waybar/mediaplayer.py --player spotify",
+        "format": "{} <span font='FontAwesome' font-size='11pt'></span>",
+        "return-type": "json",
+        "on-click": "playerctl play-pause",
+        "on-scroll-up": "playerctl next",
+        "on-scroll-down": "playerctl previous"
+    },
+
+    /* Center module */
     "hyprland/workspaces": {
-      "format": "{icon} {name}",
+      "format": "<span font='FontAwesome' font-size='12pt'>{icon}</span> {name}",
       "on-click": "activate",
       "format-icons": {
         "1": "󰈹",
         "2": "",
-        "3": "",
+        "3": "",
         "4": "",
-        "5": "",
+        "5": "",
         "urgent": "",
         "active": "",
         "default": ""
@@ -21,8 +42,10 @@
       "sort-by-number": true
     },
 
+
+    /* Right module */
     "battery": {
-        "format": "{capacity}% {icon}",
+        "format": "{capacity}% <span font='FontAwesome' font-size='12pt'>{icon}</span>",
         "format-icons": ["", "", "", "", ""]
     },
     "clock": {

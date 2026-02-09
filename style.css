@@ -8,6 +8,7 @@
 @define-color bright-red #eb0202;
 @define-color red #af0101;
 @define-color darkred #562f3f;
+@define-color grey rgba(23, 25, 26, 0.7);
 
 * {
     border: none;
@@ -30,13 +31,36 @@ tooltip label {
   color: white;
 }
 
+#workspaces {
+    background-color: @grey;
+    /*background-image: linear-gradient(to bottom, rgba(23, 25, 26, 1), rgba(175, 1, 1, 1));
+    border-bottom-left-radius: 5px;
+    border-bottom-right-radius: 5px;
+    */
+    border-style: solid;
+    border-width: 0px 1px 1px 1px;
+    border-color: @bright-red;
+
+    margin-top: 2px;
+    border-width: 0px 1px 1px 1px;
+    border-radius: 10px;
+    /*
+    border-style: solid;
+    margin-left: 5px;
+    margin-right: 5px;
+    padding: 2px;
+    */
+}
+
 #workspaces button {
     padding: 0 5px;
     color: white;
     border-bottom: 3px solid transparent;
+    /*
     border-bottom-left-radius: 5px;
     border-bottom-right-radius: 5px;
-
+    */
+    border-radius: 10px;
 }
 
 #workspaces button.active {
@@ -60,15 +84,32 @@ tooltip label {
     border-bottom: 3px solid white;
 }
 
-.modules-right {
-    background-color: #181a1b;
-    border-width: 0px 0px 1px 1px;
-    border-bottom-left-radius: 10px;
-    border-color: @red;
+.modules-right, .modules-left {
+    /*background-image: linear-gradient(to bottom, rgba(23, 25, 26, 1), rgba(175, 1, 1, 1));*/
+    background-color: @grey;
+    border-color: @bright-red;
     border-style: solid;
+    margin-top: 3px;
+    margin-left: 5px;
+    margin-right: 5px;
+    padding: 2px;
+    /*border-width: 3px 3px 3px 3px;*/
+    border-radius: 10px;
 }
 
-#mode, #clock, #battery {
+.modules-right {
+    border-width: 0px 0px 1px 1px;
+    border-bottom-left-radius: 10px;
+    /*background-image: linear-gradient(to right, @grey, @red);*/
+}
+
+.modules-left {
+    border-width: 0px 1px 1px 0px;
+    border-bottom-right-radius: 10px;
+    /*background-image: linear-gradient(to left, @grey, @red);*/
+}
+
+#mode, #clock, #battery, #network, .custom-spotify {
     padding: 0 10px;
 }
 
@@ -77,8 +118,15 @@ tooltip label {
     border-bottom: 3px solid white;
 }
 
+.custom-spotify {
+    margin: 0 4px;
+}
+
 #clock {
     /*background-color: #64727D;*/
+}
+
+#network {
 }
 
 #battery {
@@ -91,6 +139,7 @@ tooltip label {
 #battery.charging {
     color: white;
     background-color: #26A65B;
+    border-bottom-left-radius: 10px;
 }
 
 @keyframes blink {
