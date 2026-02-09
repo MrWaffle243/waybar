@@ -36,7 +36,7 @@
         "4": "",
         "5": "",
         "urgent": "",
-        "active": "",
+        "active": "",
         "default": ""
       },
       "sort-by-number": true
@@ -46,8 +46,10 @@
     /* Right module */
     "battery": {
         "format": "{capacity}% <span font='FontAwesome' font-size='12pt'>{icon}</span>",
-        "format-icons": ["", "", "", "", ""]
+        "format-icons": ["", "", "", "", ""],
+        "format-charging": "{capacity}% <span font='FontAwesome' font-size='12pt'>{icon} 󱐋</span>",
     },
+
     "clock": {
         "format": "{:%a %d/%m  %I:%M}",
         "tooltip": false

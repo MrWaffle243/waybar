@@ -134,27 +134,15 @@ tooltip label {
     background-color: #ffffff;
     color: black;
     */
+    border-radius: 8px;
 }
 
 #battery.charging {
     color: white;
     background-color: #26A65B;
-    border-bottom-left-radius: 10px;
-}
-
-@keyframes blink {
-    to {
-        background-color: #ffffff;
-        color: black;
-    }
 }
 
 #battery.warning:not(.charging) {
-    background: #f53c3c;
+    background: @bright-red;
     color: white;
-    animation-name: blink;
-    animation-duration: 0.5s;
-    animation-timing-function: steps(12);
-    animation-iteration-count: infinite;
-    animation-direction: alternate;
 }
