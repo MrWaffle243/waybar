@@ -17,7 +17,7 @@ window#waybar {
 }
 
 tooltip {
-  background: rgba(43, 48, 59, 0.9);
+  background: rgba(43, 48, 59, 0.8);
   border: 1px solid rgba(100, 114, 125, 0.5);
 }
 tooltip label {
@@ -26,7 +26,8 @@ tooltip label {
 
 #workspaces {
     background-color: @grey;
-    /*background-image: linear-gradient(to bottom, rgba(23, 25, 26, 1), rgba(175, 1, 1, 1));
+    /*
+    background-image: linear-gradient(to bottom, rgba(23, 25, 26, 1), rgba(175, 1, 1, 1));
     border-bottom-left-radius: 5px;
     border-bottom-right-radius: 5px;
     */
@@ -48,7 +49,6 @@ tooltip label {
 #workspaces button {
     padding: 0 5px;
     color: white;
-    border-bottom: 3px solid transparent;
     /*
     border-bottom-left-radius: 5px;
     border-bottom-right-radius: 5px;
@@ -106,6 +106,10 @@ tooltip label {
     padding: 0 10px;
 }
 
+#custom-barposition {
+    padding: 0 2px 0 5px;
+}
+
 #mode {
     background: #64727D;
     border-bottom: 3px solid white;
@@ -137,6 +141,7 @@ tooltip label {
     color: black;
     */
     border-radius: 8px;
+    padding-right: 12px ;
 }
 
 #battery.charging {
@@ -147,4 +152,9 @@ tooltip label {
 #battery.warning:not(.charging) {
     background: @bright-red;
     color: white;
+}
+
+/* Shows blue when full and charging */
+#battery.full {
+    background-color: blue;
 }

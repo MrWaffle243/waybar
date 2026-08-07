@@ -1,9 +1,10 @@
 {
     "margin-bottom": 1,
     "layer": "top",
+    "position": "top",
     "modules-left": ["network", "custom/spotify"],
     "modules-center": ["hyprland/workspaces", "hyprland/mode"],
-    "modules-right": ["battery", "pulseaudio", "clock"],
+    "modules-right": ["custom/barposition", "battery", "pulseaudio", "clock"],
 
     /* Left module */
     "network": {
@@ -44,6 +45,11 @@
 
 
     /* Right module */
+    "custom/barposition": {
+        "format": "󱨥",
+        "tooltip": false,
+        "on-click": "~/.config/waybar/toggle-waybar.sh"
+    },
     "battery": {
         "format": "{capacity}% <span font='FontAwesome' font-size='12pt'>{icon}</span>",
         "format-icons": ["", "", "", "", ""],
